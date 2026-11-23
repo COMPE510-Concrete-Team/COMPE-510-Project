@@ -3,13 +3,13 @@ from sklearn.model_selection import train_test_split
 
 import pandas as pd
 
-DATA_PATH = Path("data/Concrete_data.xls")
+DATA_PATH = Path("data/Concrete_Data_cleaned.csv")
 
 
 def prepare_data() -> pd.DataFrame:
     """Load the dataset and separate inputs from the target."""
 
-    data = pd.read_excel(DATA_PATH, engine="calamine")
+    data = pd.read_csv(DATA_PATH)
     # Select all rows and all columns except the last one as inputs
     X = data.iloc[:, :-1]
     y = data.iloc[:, -1]
