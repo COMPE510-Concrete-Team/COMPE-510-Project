@@ -6,11 +6,11 @@ DATA_PATH = Path("data/Concrete_Data.xls")
 
 
 def main() -> None:
-    """Inspect the data."""
+    """Inspect and prepare the data."""
 
-    data = pd.read_excel(DATA_PATH)
+    data = pd.read_excel(DATA_PATH, engine="calamine")
 
-    print("Dataset shape:", data.shape)
+    print("Original dataset shape:", data.shape)
 
     print("\nColumn names:")
     for number, column in enumerate(data.columns, start=1):
@@ -31,14 +31,12 @@ def main() -> None:
     print("\nSummary statistics:")
     print(data.describe())
 
-    # Remove duplicate to prevent identical samples appearing in both training and testing sets
-    data = pd.read_excel(DATA_PATH, engine="calamine")
+    # Remove exact duplicate rows from the processed dataset.
+    # This prevents identical samples from being split between
+    # the training and testing sets.
+    processed_data = data.drop_duplicates().reset_index(drop=True)
 
-    print("Original shape:", data.shape)
-
-    data = data.drop_duplicates().reset_index(drop=True)
-
-    print("Shape after removing duplicates:", data.shape)
+    print("\nProcessed dataset shape:", processed_data.shape)
 
 
 if __name__ == "__main__":
