@@ -2,7 +2,9 @@ from pathlib import Path
 
 import pandas as pd
 
+
 DATA_PATH = Path("data/Concrete_Data.xls")
+PROCESSED_DATA_PATH = Path("data/Concrete_Data_cleaned.csv")
 
 
 def main() -> None:
@@ -37,6 +39,11 @@ def main() -> None:
     processed_data = data.drop_duplicates().reset_index(drop=True)
 
     print("\nProcessed dataset shape:", processed_data.shape)
+
+    # Save the processed dataset for later model preparation.
+    processed_data.to_csv(PROCESSED_DATA_PATH, index=False)
+
+    print(f"\nProcessed dataset saved to: {PROCESSED_DATA_PATH}")
 
 
 if __name__ == "__main__":
