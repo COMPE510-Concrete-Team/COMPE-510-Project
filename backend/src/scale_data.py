@@ -17,3 +17,7 @@ def scale_data(X_train: pd.DataFrame, X_test: pd.DataFrame) -> Tuple:
     X_test_scaled = scaler.transform(X_test)
 
     return X_train_scaled, X_test_scaled, scaler
+
+
+if __name__ == "__main__":
+    scale_data()
