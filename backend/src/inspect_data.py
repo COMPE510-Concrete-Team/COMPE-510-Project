@@ -7,8 +7,8 @@ DATA_PATH = Path("data/Concrete_Data.xls")
 PROCESSED_DATA_PATH = Path("data/Concrete_Data_cleaned.csv")
 
 
-def main() -> None:
-    """Inspect and prepare the data."""
+def inspect_data(overwrite_processed: bool = False) -> None:
+    """Inspect the raw data and create the cleaned dataset."""
 
     data = pd.read_excel(DATA_PATH, engine="calamine")
 
@@ -34,11 +34,15 @@ def main() -> None:
     print(data.describe())
 
     # Remove exact duplicate rows from the processed dataset.
-    # This prevents identical samples from being split between
-    # the training and testing sets.
     processed_data = data.drop_duplicates().reset_index(drop=True)
 
     print("\nProcessed dataset shape:", processed_data.shape)
+
+    if PROCESSED_DATA_PATH.exists() and not overwrite_processed:
+        print(
+            f"\nProcessed dataset already exists. Skipped saving: {PROCESSED_DATA_PATH}"
+        )
+        return
 
     # Save the processed dataset for later model preparation.
     processed_data.to_csv(PROCESSED_DATA_PATH, index=False)
@@ -47,4 +51,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    inspect_data()
