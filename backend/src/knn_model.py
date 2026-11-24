@@ -11,3 +11,7 @@ def train_knn(
     model.fit(X_train_scaled, y_train)
 
     return model
+
+
+if __name__ == "__main__":
+    train_knn()

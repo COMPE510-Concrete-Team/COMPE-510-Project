@@ -1,6 +1,7 @@
 from prepare_data import prepare_data
 from inspect_data import inspect_data
 from scale_data import scale_data
+from knn_model import train_knn
 
 
 def main() -> None:
@@ -24,6 +25,14 @@ def main() -> None:
     print("\nFeature scaling complete.")
     print("Scaled training input shape:", X_train_scaled.shape)
     print("Scaled testing input shape:", X_test_scaled.shape)
+
+    # Train the KNN model.
+    model = train_knn(X_train_scaled, y_train)
+
+    print("\nKNN model trained.")
+    print("Model:", model)
+    print("Number of neighbors:", model.n_neighbors)
+    print("Weighting method:", model.weights)
 
 
 if __name__ == "__main__":
