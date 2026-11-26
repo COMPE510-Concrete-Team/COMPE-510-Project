@@ -3,8 +3,10 @@ from pathlib import Path
 import pandas as pd
 
 
-DATA_PATH = Path("data/Concrete_Data.xls")
-PROCESSED_DATA_PATH = Path("data/Concrete_Data_cleaned.csv")
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+DATA_PATH = BACKEND_DIR / "data" / "Concrete_Data.xls"
+PROCESSED_DATA_PATH = BACKEND_DIR / "data" / "Concrete_Data_cleaned.csv"
 
 
 def inspect_data(overwrite_processed: bool = False) -> None:

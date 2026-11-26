@@ -1,9 +1,12 @@
 from pathlib import Path
-from sklearn.model_selection import train_test_split
 
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
-DATA_PATH = Path("data/Concrete_Data_cleaned.csv")
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+DATA_PATH = BACKEND_DIR / "data" / "Concrete_Data_cleaned.csv"
 
 
 def prepare_data() -> pd.DataFrame:

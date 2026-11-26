@@ -3,7 +3,9 @@ from pathlib import Path
 import joblib
 
 
-MODEL_PATH = Path("models/concrete_knn_model.joblib")
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+MODEL_PATH = BACKEND_DIR / "models" / "concrete_knn_model.joblib"
 
 
 def save_model(model, scaler, feature_names, metrics) -> None:
