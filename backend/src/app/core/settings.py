@@ -1,0 +1,25 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+BACKEND_DIR = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_path: str
+    frontend_origin: str
+
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env",
+        extra="ignore"
+    )
+
+    @property
+    def model_file(self) -> Path:
+        """Return the absolute path to the saved model."""
+
+        return BACKEND_DIR / self.model_path
+
+
+settings = Settings()
