@@ -3,6 +3,7 @@ from inspect_data import inspect_data
 from scale_data import scale_data
 from tune_knn import tune_knn
 from evaluate_model import evaluate_model
+from save_model import save_model
 
 
 def main() -> None:
@@ -37,6 +38,11 @@ def main() -> None:
 
     # Evaluate the model
     predictions, metrics = evaluate_model(model, X_test_scaled, y_test)
+
+    # Save the model and its preprocessing information.
+    save_model(
+        model=model, scaler=scaler, feature_names=list(X_train.columns), metrics=metrics
+    )
 
 
 if __name__ == "__main__":
