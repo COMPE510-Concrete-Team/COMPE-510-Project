@@ -1,7 +1,7 @@
 from prepare_data import prepare_data
 from inspect_data import inspect_data
 from scale_data import scale_data
-from knn_model import train_knn
+from tune_knn import tune_knn
 from evaluate_model import evaluate_model
 
 
@@ -28,9 +28,9 @@ def main() -> None:
     print("Scaled testing input shape:", X_test_scaled.shape)
 
     # Train the KNN model.
-    model = train_knn(X_train_scaled, y_train)
+    model = tune_knn(X_train_scaled, y_train)
 
-    print("\nKNN model trained.")
+    print("\nBest KNN model trained.")
     print("Model:", model)
     print("Number of neighbors:", model.n_neighbors)
     print("Weighting method:", model.weights)
