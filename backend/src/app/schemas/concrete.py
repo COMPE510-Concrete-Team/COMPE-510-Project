@@ -1,0 +1,14 @@
+from pydantic import BaseModel, Field
+
+
+class ConcreteInput(BaseModel):
+    """Input values required for concrete-strength prediction."""
+
+    cement: float = Field(ge=0)
+    blast_furnace_slag: float = Field(ge=0)
+    fly_ash: float = Field(ge=0)
+    water: float = Field(ge=0)
+    superplasticizer: float = Field(ge=0)
+    coarse_aggregate: float = Field(ge=0)
+    fine_aggregate: float = Field(ge=0)
+    age: int = Field(gt=0)
