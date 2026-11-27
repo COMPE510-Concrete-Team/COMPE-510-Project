@@ -1,5 +1,7 @@
 from pydantic import BaseModel, Field
 
+class ConcretePrediction(BaseModel):
+    predicted_strength_mpa: float = Field(ge=0)
 
 class ConcreteInput(BaseModel):
     """Input values required for concrete-strength prediction."""
