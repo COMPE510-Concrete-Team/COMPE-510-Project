@@ -1,6 +1,6 @@
 import math
 
-from app.services.model_service import model_service
+from app.services.predict_model import model_service
 
 
 def test_model_service_predicts_concrete_strength() -> None:
