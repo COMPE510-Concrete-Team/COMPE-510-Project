@@ -1,9 +1,9 @@
-from prepare_data import prepare_data
-from inspect_data import inspect_data
-from scale_data import scale_data
-from tune_knn import tune_knn
-from evaluate_model import evaluate_model
-from save_model import save_model
+from ml_support.inspect_data import inspect_data
+from ml_support.prepare_data import prepare_data
+from ml_support.scale_data import scale_data
+from ml_support.evaluate_model import evaluate_model
+from ml_support.save_model import save_model
+from knn_model.tune_knn import tune_knn
 
 
 def main() -> None:
