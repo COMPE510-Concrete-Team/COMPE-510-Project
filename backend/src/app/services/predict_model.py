@@ -20,25 +20,41 @@ API_TO_MODEL_COLUMNS = {
 
 class ModelService:
     def __init__(self) -> None:
-        model_bundle = joblib.load(settings.model_file)
+        model_paths = {
+            "knn": settings.model_file,
+            "linear_regression": settings.linear_model_file,
+        }
 
-        self.model = model_bundle["model"]
-        self.scaler = model_bundle["scaler"]
-        self.feature_names = model_bundle["feature_names"]
+        self.models = {}
+        self.scalers = {}
+        self.feature_names = {}
 
-    def predict(self, input_data: Mapping[str, float]) -> float:
+        for model_name, model_path in model_paths.items():
+            model_bundle = joblib.load(model_path)
+
+            self.models[model_name] = model_bundle["model"]
+            self.scalers[model_name] = model_bundle["scaler"]
+            self.feature_names[model_name] = model_bundle["feature_names"]
+
+    def predict(
+        self,
+        input_data: Mapping[str, float],
+        model_name: str = "knn",
+    ) -> float:
+        if model_name not in self.models:
+            raise ValueError(f"Unsupported model: {model_name}")
+
         model_input = {
-            API_TO_MODEL_COLUMNS[key]: value
-            for key, value in input_data.items()
+            API_TO_MODEL_COLUMNS[key]: value for key, value in input_data.items()
         }
 
         input_frame = pd.DataFrame(
             [model_input],
-            columns=self.feature_names,
+            columns=self.feature_names[model_name],
         )
 
-        input_scaled = self.scaler.transform(input_frame)
-        prediction = self.model.predict(input_scaled)[0]
+        input_scaled = self.scalers[model_name].transform(input_frame)
+        prediction = self.models[model_name].predict(input_scaled)[0]
 
         return float(prediction)
 
