@@ -140,34 +140,69 @@ export function ConcreteForm() {
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <FieldGroup className="grid gap-6 sm:grid-cols-2">
+            {/* Render the model selector once */}
+            <Controller
+              name="model"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="concrete-model">
+                    Prediction Model
+                  </FieldLabel>
+
+                  <Select
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <SelectTrigger id="concrete-model">
+                      <SelectValue placeholder="Select a model" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                      <SelectItem value="knn">
+                        KNN Regression
+                      </SelectItem>
+
+                      <SelectItem value="linear_regression">
+                        Linear Regression
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  {fieldState.invalid && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
+              )}
+            />
+
+            {/* Render the ingredient fields */}
             {inputFields.map((input) => (
               <Controller
-                name="model"
+                key={input.name}
+                name={input.name}
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="concrete-model">
-                      Prediction Model
+                    <FieldLabel htmlFor={`concrete-${input.name}`}>
+                      {input.label}
                     </FieldLabel>
 
-                    <Select
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    >
-                      <SelectTrigger id="concrete-model">
-                        <SelectValue placeholder="Select a model" />
-                      </SelectTrigger>
+                    <Input
+                      id={`concrete-${input.name}`}
+                      type="number"
+                      min={input.name === "age" ? "1" : "0"}
+                      step={input.step}
+                      value={field.value ?? ""}
+                      onChange={(event) => {
+                        const value = event.target.value;
 
-                      <SelectContent>
-                        <SelectItem value="knn">
-                          KNN Regression
-                        </SelectItem>
-
-                        <SelectItem value="linear_regression">
-                          Linear Regression
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                        field.onChange(
+                          value === "" ? undefined : Number(value),
+                        );
+                      }}
+                      aria-invalid={fieldState.invalid}
+                    />
 
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
