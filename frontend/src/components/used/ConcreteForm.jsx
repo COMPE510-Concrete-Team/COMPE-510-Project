@@ -35,30 +35,34 @@ const formSchema = z.object({
 });
 
 const inputFields = [
-  { name: "cement", label: "Cement", step: "any" },
+  { name: "cement", label: "Cement (kg/m³)", step: "any" },
   {
     name: "blast_furnace_slag",
-    label: "Blast Furnace Slag",
+    label: "Blast Furnace Slag (kg/m³)",
     step: "any",
   },
-  { name: "fly_ash", label: "Fly Ash", step: "any" },
-  { name: "water", label: "Water", step: "any" },
+  { name: "fly_ash", label: "Fly Ash (kg/m³)", step: "any" },
+  { name: "water", label: "Water (kg/m³)", step: "any" },
   {
     name: "superplasticizer",
-    label: "Superplasticizer",
+    label: "Superplasticizer (kg/m³)",
     step: "any",
   },
   {
     name: "coarse_aggregate",
-    label: "Coarse Aggregate",
+    label: "Coarse Aggregate (kg/m³)",
     step: "any",
   },
   {
     name: "fine_aggregate",
-    label: "Fine Aggregate",
+    label: "Fine Aggregate (kg/m³)",
     step: "any",
   },
-  { name: "age", label: "Concrete Age in Days", step: "1" },
+  {
+    name: "age",
+    label: "Concrete Age (days)",
+    step: "1",
+  },
 ];
 
 export function ConcreteForm() {
@@ -116,7 +120,7 @@ export function ConcreteForm() {
       <CardHeader>
         <CardTitle>Concrete Mixture</CardTitle>
         <CardDescription>
-          Enter the concrete ingredients and curing age.
+          Enter ingredient quantities in kg/m³ and the concrete curing age in days.
         </CardDescription>
       </CardHeader>
 
