@@ -1,7 +1,10 @@
 from pydantic import BaseModel, Field
+from typing import Literal
+
 
 class ConcretePrediction(BaseModel):
     predicted_strength_mpa: float = Field(ge=0)
+
 
 class ConcreteInput(BaseModel):
     """Input values required for concrete-strength prediction."""
@@ -14,3 +17,7 @@ class ConcreteInput(BaseModel):
     coarse_aggregate: float = Field(ge=0)
     fine_aggregate: float = Field(ge=0)
     age: int = Field(gt=0)
+
+
+class PredictionRequest(ConcreteInput):
+    model: Literal["knn", "linear_regression"] = "knn"
