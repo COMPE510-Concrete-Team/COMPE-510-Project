@@ -76,14 +76,39 @@ export function ConcreteForm() {
     },
   });
 
-  function onSubmit(data) {
-    toast.success("Concrete ingredients submitted", {
-      description: (
-        <pre className="mt-2 max-w-[320px] overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-white">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    });
+  const [prediction, setPrediction] = React.useState(null);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+
+  async function onSubmit(data) {
+    setIsSubmitting(true);
+    setPrediction(null);
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/predict/concrete`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error("The backend could not process the prediction.");
+      }
+
+      const result = await response.json();
+
+      setPrediction(result.predicted_strength_mpa);
+
+      toast.success("Prediction completed successfully");
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -137,6 +162,18 @@ export function ConcreteForm() {
             ))}
           </FieldGroup>
         </form>
+        {prediction !== null && (
+          <div className="mt-6 rounded-lg border bg-muted p-6 text-center">
+            <p className="text-sm text-muted-foreground">
+              Estimated Compressive Strength
+            </p>
+
+            <p className="mt-2 text-4xl font-bold">
+              {prediction.toFixed(2)} MPa
+            </p>
+          </div>
+        )}
+
       </CardContent>
 
       <CardFooter className="flex justify-end gap-3">
@@ -147,9 +184,8 @@ export function ConcreteForm() {
         >
           Reset
         </Button>
-
-        <Button type="submit" form="concrete-form">
-          Estimate Strength
+        <Button type="submit" form="concrete-form" disabled={isSubmitting}>
+          {isSubmitting ? "Calculating..." : "Estimate Strength"}
         </Button>
       </CardFooter>
     </Card>
