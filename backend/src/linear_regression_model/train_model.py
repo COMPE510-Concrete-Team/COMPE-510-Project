@@ -1,3 +1,5 @@
+from pathlib import Path
+from ml_support.save_model import save_model
 from ml_support.inspect_data import inspect_data
 from ml_support.evaluate_model import evaluate_model
 from ml_support.prepare_data import prepare_data
@@ -40,6 +42,22 @@ def main() -> None:
         model,
         X_test_scaled,
         y_test,
+    )
+
+    # Save model
+
+    model_path = (
+        Path(__file__).resolve().parents[2]
+        / "models"
+        / "concrete_linear_regression_model.joblib"
+    )
+
+    save_model(
+        model=model,
+        scaler=scaler,
+        feature_names=X_train.columns.tolist(),
+        metrics=metrics,
+        output_path=model_path,
     )
 
 

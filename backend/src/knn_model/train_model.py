@@ -1,3 +1,4 @@
+from pathlib import Path
 from ml_support.inspect_data import inspect_data
 from ml_support.prepare_data import prepare_data
 from ml_support.scale_data import scale_data
@@ -40,8 +41,16 @@ def main() -> None:
     predictions, metrics = evaluate_model(model, X_test_scaled, y_test)
 
     # Save the model and its preprocessing information.
+    knn_model_path = (
+        Path(__file__).resolve().parents[2] / "models" / "concrete_knn_model.joblib"
+    )
+
     save_model(
-        model=model, scaler=scaler, feature_names=list(X_train.columns), metrics=metrics
+        model=model,
+        scaler=scaler,
+        feature_names=X_train.columns.tolist(),
+        metrics=metrics,
+        output_path=knn_model_path,
     )
 
 
