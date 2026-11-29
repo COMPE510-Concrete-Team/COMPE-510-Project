@@ -23,6 +23,14 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 const formSchema = z.object({
   cement: z.number().min(0),
   blast_furnace_slag: z.number().min(0),
@@ -32,6 +40,7 @@ const formSchema = z.object({
   coarse_aggregate: z.number().min(0),
   fine_aggregate: z.number().min(0),
   age: z.number().min(1),
+  model: z.enum(["knn", "linear_regression"]),
 });
 
 const inputFields = [
@@ -77,6 +86,7 @@ export function ConcreteForm() {
       coarse_aggregate: undefined,
       fine_aggregate: undefined,
       age: undefined,
+      model: "knn",
     },
   });
 
@@ -132,30 +142,32 @@ export function ConcreteForm() {
           <FieldGroup className="grid gap-6 sm:grid-cols-2">
             {inputFields.map((input) => (
               <Controller
-                key={input.name}
-                name={input.name}
+                name="model"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={`concrete-${input.name}`}>
-                      {input.label}
+                    <FieldLabel htmlFor="concrete-model">
+                      Prediction Model
                     </FieldLabel>
 
-                    <Input
-                      id={`concrete-${input.name}`}
-                      type="number"
-                      min={input.name === "age" ? "1" : "0"}
-                      step={input.step}
-                      value={field.value ?? ""}
-                      onChange={(event) => {
-                        const value = event.target.value;
+                    <Select
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <SelectTrigger id="concrete-model">
+                        <SelectValue placeholder="Select a model" />
+                      </SelectTrigger>
 
-                        field.onChange(
-                          value === "" ? undefined : Number(value),
-                        );
-                      }}
-                      aria-invalid={fieldState.invalid}
-                    />
+                      <SelectContent>
+                        <SelectItem value="knn">
+                          KNN Regression
+                        </SelectItem>
+
+                        <SelectItem value="linear_regression">
+                          Linear Regression
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
 
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
