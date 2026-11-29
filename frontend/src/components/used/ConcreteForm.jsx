@@ -77,9 +77,9 @@ export function ConcreteForm() {
   });
 
   function onSubmit(data) {
-    toast("Concrete ingredients submitted", {
+    toast.success("Concrete ingredients submitted", {
       description: (
-        <pre className="mt-2 overflow-x-auto rounded-md bg-muted p-4">
+        <pre className="mt-2 max-w-[320px] overflow-x-auto rounded-md bg-slate-900 p-4 text-sm text-white">
           <code>{JSON.stringify(data, null, 2)}</code>
         </pre>
       ),
