@@ -74,6 +74,17 @@ const inputFields = [
   },
 ];
 
+const modelOptions = [
+  {
+    value: "knn",
+    label: "KNN Regression",
+  },
+  {
+    value: "linear_regression",
+    label: "Linear Regression",
+  },
+];
+
 export function ConcreteForm() {
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -155,17 +166,24 @@ export function ConcreteForm() {
                     onValueChange={field.onChange}
                   >
                     <SelectTrigger id="concrete-model">
-                      <SelectValue placeholder="Select a model" />
+                      <SelectValue placeholder="Select a model">
+                        {
+                          modelOptions.find(
+                            (model) => model.value === field.value,
+                          )?.label
+                        }
+                      </SelectValue>
                     </SelectTrigger>
 
                     <SelectContent>
-                      <SelectItem value="knn">
-                        KNN Regression
-                      </SelectItem>
-
-                      <SelectItem value="linear_regression">
-                        Linear Regression
-                      </SelectItem>
+                      {modelOptions.map((model) => (
+                        <SelectItem
+                          key={model.value}
+                          value={model.value}
+                        >
+                          {model.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
 
