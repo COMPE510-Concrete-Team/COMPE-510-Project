@@ -39,7 +39,7 @@ const formSchema = z.object({
   coarse_aggregate: z.number().min(0),
   fine_aggregate: z.number().min(0),
   age: z.number().min(1),
-  model: z.enum(["knn", "linear_regression"]),
+  model: z.enum(["knn", "linear_regression", "gradient_boosting"]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -102,6 +102,10 @@ const modelOptions: ModelOption[] = [
   {
     value: "linear_regression",
     label: "Linear Regression",
+  },
+  {
+    value: "gradient_boosting",
+    label: "Gradient Boosting",
   },
 ];
 
