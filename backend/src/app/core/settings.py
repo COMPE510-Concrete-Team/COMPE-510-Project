@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     model_path: str
     linear_model_path: str
     gradient_boosting_model_path: str
+    gpr_model_path: str
     frontend_origin: str
 
     model_config = SettingsConfigDict(
@@ -28,6 +29,11 @@ class Settings(BaseSettings):
     @property
     def gradient_boosting_model_file(self) -> Path:
         return BACKEND_DIR / self.gradient_boosting_model_path
+
+    @property
+    def gpr_model_file(self) -> Path:
+        return BACKEND_DIR / self.gpr_model_path
+
 
 
 settings = Settings()

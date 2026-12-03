@@ -20,4 +20,4 @@ class ConcreteInput(BaseModel):
 
 
 class PredictionRequest(ConcreteInput):
-    model: Literal["knn", "linear_regression", "gradient_boosting"] = "knn"
+    model: Literal["knn", "linear_regression", "gradient_boosting", "gpr"] = "knn"

@@ -24,6 +24,7 @@ class ModelService:
             "knn": settings.model_file,
             "linear_regression": settings.linear_model_file,
             "gradient_boosting": settings.gradient_boosting_model_file,
+            "gpr": settings.gpr_model_file,
         }
 
         self.models = {}
