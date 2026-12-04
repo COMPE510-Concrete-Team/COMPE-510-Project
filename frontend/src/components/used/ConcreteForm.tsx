@@ -39,7 +39,7 @@ const formSchema = z.object({
   coarse_aggregate: z.number().min(0),
   fine_aggregate: z.number().min(0),
   age: z.number().min(1),
-  model: z.enum(["knn", "linear_regression", "gradient_boosting"]),
+  model: z.enum(["knn", "linear_regression", "gradient_boosting", "gpr"]),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -107,6 +107,10 @@ const modelOptions: ModelOption[] = [
     value: "gradient_boosting",
     label: "Gradient Boosting",
   },
+  {
+    value: "gpr",
+    label: "Gaussian Process Regression",
+  }
 ];
 
 export function ConcreteForm() {
